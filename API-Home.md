@@ -49,8 +49,6 @@ Add a reference to the AzuExtendedPlayerInventoryAPI.dll. Then set a *soft* depe
 
 ### Use the API
 
-In your code, you can use the `PlayerReference` struct, which is used to describe Players and the `API` class, to access the different methods available to your mod via the Groups API.
-
 Keep in mind that you will receive default values from the API, if AzuEPI isn't loaded for the client. You can also check if AzuEPI is loaded via the API using the IsLoaded() method.
 
 

@@ -80,7 +80,7 @@ Keep in mind that you will receive default values from the API, if AzuEPI isn't 
 
 #### `GetAddedRows(int) -> int`
 
-- Retrieves the number of added rows based on screen width.
+- Retrieves the number of added rows based on inventory width.
 
 ---
 

@@ -129,3 +129,39 @@ And another example, here is how I have done this in Fenrir's Curse
                 }
             }
 ```
+
+
+And, another example of how you might make a slot for AdventureBackpacks
+
+```csharp
+API.AddSlot("AdvPack", GetBackpackItem, IsBackpackItem);
+
+private ItemDrop.ItemData? GetBackpackItem(Humanoid player)
+    {
+        ItemDrop.ItemData? utilitySlot = player.GetInventory().GetEquippedItems().FirstOrDefault(i => i != null && i.m_dropPrefab
+                                                                                                                && i.m_dropPrefab.name
+                                                                                                                    is "BackpackMeadows"
+                                                                                                                    or "BackpackBlackForest"
+                                                                                                                    or "BackpackSwamp"
+                                                                                                                    or "BackpackMountains"
+                                                                                                                    or "BackpackPlains"
+                                                                                                                    or "BackpackMistlands"
+                                                                                                                    or "CapeSilverBackpack"
+                                                                                                                    or "CapeIronBackpack");
+
+        return utilitySlot;
+    }
+
+    private bool IsBackpackItem(ItemDrop.ItemData? item)
+    {
+        return item != null && item.m_dropPrefab && item.m_dropPrefab.name
+            is "BackpackMeadows"
+            or "BackpackBlackForest"
+            or "BackpackSwamp"
+            or "BackpackMountains"
+            or "BackpackPlains"
+            or "BackpackMistlands"
+            or "CapeSilverBackpack"
+            or "CapeIronBackpack";
+    }
+```
